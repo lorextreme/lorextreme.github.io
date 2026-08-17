@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books — [Your Name]'s Archive</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand-mark">Archive No. 001</p>
+    <h1 class="brand-title"><a href="index.html">[Your Name]'s Archive</a></h1>
+    <nav class="tab-nav" aria-label="Site sections">
+      <a href="diary.html" class="tab tab-diary">Diary</a>
+      <a href="books.html" class="tab tab-books is-active">Books</a>
+      <a href="anime.html" class="tab tab-anime">Anime</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="page-eyebrow">Drawer 02</p>
+    <h2 class="page-title">Books</h2>
+    <p class="page-intro">Everything I'm reading, finished, or quietly gave up on. Click a filter to sort by status.</p>
+
+    <div class="filter-row">
+      <button class="filter-btn is-active" data-status="all">All</button>
+      <button class="filter-btn" data-status="reading">Reading</button>
+      <button class="filter-btn" data-status="finished">Finished</button>
+      <button class="filter-btn" data-status="dropped">Dropped</button>
+    </div>
+
+    <div class="entry-grid">
+
+      <!-- ENTRY START — copy everything between here and ENTRY END to log a new book.
+           Set data-status (on the <article>) AND the entry-status class + label together, to one of: reading / finished / dropped -->
+      <article class="entry book-entry" data-status="reading">
+        <div class="entry-meta">
+          <span class="entry-code">B · 2026.05</span>
+          <span class="entry-status status-reading">Reading</span>
+        </div>
+        <h3 class="entry-title">Project Hail Mary</h3>
+        <p class="entry-author">by Andy Weir</p>
+        <div class="entry-rating" aria-label="Not yet rated">— unrated —</div>
+        <div class="entry-body">
+          <p>Replace with your own commentary as you go. Doesn't have to be a full review — even "I like this so far" counts.</p>
+        </div>
+      </article>
+      <!-- ENTRY END -->
+
+      <!-- ENTRY START -->
+      <article class="entry book-entry" data-status="finished">
+        <div class="entry-meta">
+          <span class="entry-code">B · 2026.04</span>
+          <span class="entry-status status-finished">Finished</span>
+        </div>
+        <h3 class="entry-title">Klara and the Sun</h3>
+        <p class="entry-author">by Kazuo Ishiguro</p>
+        <div class="entry-rating" aria-label="4 out of 5 stars">★★★★☆</div>
+        <div class="entry-body">
+          <p>Swap in your real thoughts here. This is just a placeholder so you can see how a finished entry looks with a rating attached.</p>
+        </div>
+      </article>
+      <!-- ENTRY END -->
+
+      <!-- ENTRY START -->
+      <article class="entry book-entry" data-status="dropped">
+        <div class="entry-meta">
+          <span class="entry-code">B · 2026.02</span>
+          <span class="entry-status status-dropped">Dropped</span>
+        </div>
+        <h3 class="entry-title">Example: didn't finish this one</h3>
+        <p class="entry-author">by Author Name</p>
+        <div class="entry-rating" aria-label="2 out of 5 stars">★★☆☆☆</div>
+        <div class="entry-body">
+          <p>It's fine to log the ones you dropped too — future you might want to remember why.</p>
+        </div>
+      </article>
+      <!-- ENTRY END -->
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Kept by hand · Updated whenever something's worth writing down.</p>
+  </div>
+</footer>
+
+<script>
+  // Filters visible entries by the data-status attribute set on each .entry.
+  document.querySelectorAll('.filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      var status = btn.dataset.status;
+      document.querySelectorAll('.entry').forEach(function (entry) {
+        entry.style.display = (status === 'all' || entry.dataset.status === status) ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+/* ---------------------------------------------------------
+   COLOR PALETTE — change these to make the site yours.
+   --------------------------------------------------------- */
+:root {
+  --paper: #EDEAE1;
+  --paper-card: #F8F5EC;
+  --ink: #2A2520;
+  --ink-soft: #756c5d;
+  --line: #D9D1BE;
+  --diary: #2F6156;
+  --diary-soft: #DEE8E2;
+  --books: #A97828;
+  --books-soft: #F0E1BE;
+  --anime: #8C3A5C;
+  --anime-soft: #F0DCE4;
+  --shadow: rgba(35, 30, 24, 0.10);
+  --radius: 4px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: radial-gradient(circle, rgba(42, 37, 32, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ---------------------------------------------------------
+   HEADER + FOLDER-TAB NAVIGATION
+   --------------------------------------------------------- */
+.site-header { border-bottom: 2px solid var(--ink); padding-top: 2.25rem; }
+.brand-mark { margin: 0 0 0.25rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-soft); }
+.brand-title { font-size: clamp(1.6rem, 4vw, 2.1rem); margin-bottom: 1.25rem; }
+.brand-title a { text-decoration: none; }
+
+.tab-nav { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.tab {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  color: var(--ink-soft);
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  transform: translateY(5px);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.tab:hover { transform: translateY(0); color: var(--ink); }
+.tab.is-active { transform: translateY(0); font-weight: 600; }
+.tab-diary.is-active { background: var(--diary-soft); border-color: var(--diary); color: var(--diary); }
+.tab-books.is-active { background: var(--books-soft); border-color: var(--books); color: var(--books); }
+.tab-anime.is-active { background: var(--anime-soft); border-color: var(--anime); color: var(--anime); }
+
+main { padding: 2.5rem 0 4rem; }
+
+.page-eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-soft); margin-bottom: 0.4rem; }
+.page-title { font-size: clamp(2rem, 5vw, 2.75rem); margin-bottom: 0.6rem; }
+.page-intro { color: var(--ink-soft); max-width: 55ch; margin-bottom: 2.5rem; }
+
+/* ---------------------------------------------------------
+   HOME PAGE
+   --------------------------------------------------------- */
+.hero { padding: 3rem 0 2rem; }
+.hero-title { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; margin-bottom: 1rem; }
+.hero-lede { max-width: 58ch; color: var(--ink-soft); font-size: 1.05rem; }
+
+.drawer-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 3rem; }
+.drawer-card { display: block; text-decoration: none; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-card); border-top: 4px solid var(--ink); transition: transform .15s ease, box-shadow .15s ease; }
+.drawer-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px var(--shadow); }
+.drawer-diary { border-top-color: var(--diary); }
+.drawer-books { border-top-color: var(--books); }
+.drawer-anime { border-top-color: var(--anime); }
+.drawer-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); margin-bottom: 0.5rem; }
+.drawer-card h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+.drawer-card p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+
+/* ---------------------------------------------------------
+   ENTRIES (diary / books / anime all share this)
+   --------------------------------------------------------- */
+.entry-list { display: flex; flex-direction: column; gap: 1.75rem; max-width: 680px; }
+.entry-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+.entry {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.6rem;
+  box-shadow: 0 1px 2px var(--shadow);
+  animation: rise 0.4s ease both;
+}
+.diary-entry { border-left-color: var(--diary); }
+.book-entry { border-left-color: var(--books); }
+.anime-entry { border-left-color: var(--anime); }
+
+.entry-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
+.entry-code { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--ink-soft); }
+.entry-date { font-size: 0.78rem; color: var(--ink-soft); }
+.entry-title { font-size: 1.3rem; margin-bottom: 0.3rem; }
+.entry-author, .entry-studio { margin: 0 0 0.6rem; color: var(--ink-soft); font-size: 0.88rem; }
+.entry-rating { color: var(--books); letter-spacing: 0.08em; margin-bottom: 0.7rem; font-size: 0.95rem; }
+.anime-entry .entry-rating { color: var(--anime); }
+.entry-body p { margin: 0 0 0.75rem; font-size: 0.95rem; }
+.entry-body p:last-child { margin-bottom: 0; }
+
+.entry-status { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.55rem; border-radius: 999px; border: 1px solid currentColor; }
+.status-reading, .status-watching { color: var(--diary); }
+.status-finished, .status-completed { color: var(--books); }
+.status-dropped { color: var(--anime); }
+.status-want, .status-plan { color: var(--ink-soft); }
+
+/* ---------------------------------------------------------
+   FILTER BUTTONS (books.html / anime.html)
+   --------------------------------------------------------- */
+.filter-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.filter-btn { font-family: inherit; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--paper-card); color: var(--ink-soft); cursor: pointer; }
+.filter-btn.is-active { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+
+footer.site-footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--ink-soft); font-size: 0.82rem; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.entry:nth-child(2) { animation-delay: 0.05s; }
+.entry:nth-child(3) { animation-delay: 0.1s; }
+.entry:nth-child(4) { animation-delay: 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .tab { padding: 0.45rem 0.8rem; font-size: 0.66rem; }
+  .entry { padding: 1.2rem; }
+}
